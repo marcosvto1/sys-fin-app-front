@@ -1,0 +1,30 @@
+.crud-page {
+	min-height: calc(100vh - 72px);
+	background:
+		radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.15), transparent 30%),
+		var(--app-bg);
+}
+
+.form-shell {
+	display: grid;
+	place-items: center;
+}
+
+.form-card {
+	width: 100%;
+	max-width: 34rem;
+	border: 1px solid var(--app-border);
+	background: var(--app-surface);
+	border-radius: 1rem;
+	box-shadow: 0 16px 38px rgba(2, 6, 23, 0.14);
+	padding: 1.4rem;
+}
+
+.card-title {
+	color: var(--app-text);
+	font-size: 1.4rem;
+}
+
+.form-subtitle {
+	color: var(--app-subtext);
+}

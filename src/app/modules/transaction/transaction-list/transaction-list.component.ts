@@ -19,24 +19,24 @@ type ITransactionChecked = ITransaction & { checked: boolean };
 })
 export class TransactionListComponent implements OnInit {
   months = [
-    { id: '00', value: 'JANEIRO' },
-    { id: '01', value: 'FEVEREIRO' },
-    { id: '02', value: 'MAIO' },
+    { id: '01', value: 'JANEIRO' },
+    { id: '02', value: 'FEVEREIRO' },
     { id: '03', value: 'MARÇO' },
     { id: '04', value: 'ABRIL' },
-    { id: '05', value: 'JUNHO' },
-    { id: '06', value: 'JULHO' },
-    { id: '07', value: 'AGOSTO' },
-    { id: '08', value: 'SETEMBRO' },
-    { id: '09', value: 'OUTUBRO' },
-    { id: '10', value: 'NOVEMBRO' },
-    { id: '11', value: 'DEZEMBRO' },
+    { id: '05', value: 'MAIO' },
+    { id: '06', value: 'JUNHO' }, 
+    { id: '07', value: 'JULHO' },
+    { id: '08', value: 'AGOSTO' },
+    { id: '09', value: 'SETEMBRO' },
+    { id: '10', value: 'OUTUBRO' },
+    { id: '11', value: 'NOVEMBRO' },
+    { id: '12', value: 'DEZEMBRO' },
   ];
   month = {
     id: '00',
     value: 'JANEIRO',
   };
-  years = ['2023', '2024'];
+  years = Array.from({ length: 10 }, (_, i) => (new Date().getFullYear() - i).toString());
   year: string = new Date().getFullYear().toString();
   transactions: ITransactionChecked[] = [];
   categories: ICategory[] = [];
@@ -64,7 +64,7 @@ export class TransactionListComponent implements OnInit {
 
   ngOnInit() {
     const currentDay = new Date();
-    const m = currentDay.getMonth() - 1;
+    const m = currentDay.getMonth() + 1;
     this.setMonth(String(m).padStart(2, '0'));
     this.findWallets();
     this.findCategories();
@@ -113,7 +113,7 @@ export class TransactionListComponent implements OnInit {
         this.wallets = data;
       },
       error: (err) => {
-        toastr.error('Failed to find wallets');
+        toastr.error('Falha ao carregar carteiras');
       },
     });
   }
@@ -124,7 +124,7 @@ export class TransactionListComponent implements OnInit {
         this.categories = data;
       },
       error: (err) => {
-        toastr.error('Failed to find categories');
+        toastr.error('Falha ao carregar categorias');
       },
     });
   }
@@ -150,7 +150,7 @@ export class TransactionListComponent implements OnInit {
         }
       },
       error: (err) => {
-        toastr.error('failed find transations. reload page and try again!');
+        toastr.error('Falha ao buscar transacoes. Recarregue e tente novamente.');
       },
     });
   }
@@ -204,11 +204,11 @@ export class TransactionListComponent implements OnInit {
   handleDeleteTransaction(event: any, id: string) {
     this.transactionService.delete(id).subscribe({
       next: () => {
-        toastr.success('transaction removided with success');
+        toastr.success('Transacao removida com sucesso');
         this.findTransactions();
       },
       error: () => {
-        toastr.error('failed to remove transaction');
+        toastr.error('Falha ao remover transacao');
       },
     });
   }

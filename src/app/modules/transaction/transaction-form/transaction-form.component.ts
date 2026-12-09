@@ -20,18 +20,18 @@ import { WalletService } from '../../wallet/services/wallet.service';
 })
 export class TransactionFormComponent {
   months = [
-    { id: '00', value: 'JANEIRO' },
-    { id: '01', value: 'FEVEREIRO' },
-    { id: '02', value: 'MAIO' },
-    { id: '03', value: 'MARÇO' },
+    { id: '01', value: 'JANEIRO' },
+    { id: '02', value: 'FEVEREIRO' },
+    { id: '03', value: 'MARCO' },
     { id: '04', value: 'ABRIL' },
-    { id: '05', value: 'JUNHO' },
-    { id: '06', value: 'JULHO' },
-    { id: '07', value: 'AGOSTO' },
-    { id: '08', value: 'SETEMBRO' },
-    { id: '09', value: 'OUTUBRO' },
-    { id: '10', value: 'NOVEMBRO' },
-    { id: '11', value: 'DEZEMBRO' },
+    { id: '05', value: 'MAIO' },
+    { id: '06', value: 'JUNHO' },
+    { id: '07', value: 'JULHO' },
+    { id: '08', value: 'AGOSTO' },
+    { id: '09', value: 'SETEMBRO' },
+    { id: '10', value: 'OUTUBRO' },
+    { id: '11', value: 'NOVEMBRO' },
+    { id: '12', value: 'DEZEMBRO' },
   ];
   form!: FormGroup;
   categories: ICategory[] = [];
@@ -67,16 +67,13 @@ export class TransactionFormComponent {
       category_id: this.fb.control('', [Validators.required]),
       transaction_type: this.fb.control('output', [Validators.required]),
       transaction_at: this.fb.control(
-        `${new Date().getFullYear()}-${(new Date()
-          .getMonth() - 1)
-          .toString()
-          .padStart(2, '0')}-01`,
+        `${new Date().getFullYear()}-${(new Date().getMonth() + 1).toString().padStart(2, '0')}-01`,
         [Validators.required]
       ),
       wallet_id: this.fb.control('', [Validators.required]),
       paid: this.fb.control(false, [Validators.required]),
       month: this.fb.control(
-        (new Date().getMonth() - 1).toString().padStart(2, '0'),
+        (new Date().getMonth() + 1).toString().padStart(2, '0'),
         [Validators.required]
       ),
     });
@@ -116,7 +113,7 @@ export class TransactionFormComponent {
         this.wallets = data;
       },
       error: (err) => {
-        toastr.error('Failed to find wallets');
+        toastr.error('Falha ao carregar carteiras');
       },
     });
   }
@@ -139,7 +136,7 @@ export class TransactionFormComponent {
           );
       },
       error: (error) => {
-        toastr.error('failed to fetch transaction data');
+        toastr.error('Falha ao buscar dados da transacao');
       },
     });
   }
@@ -155,11 +152,11 @@ export class TransactionFormComponent {
         })
         .subscribe({
           next: (result) => {
-            toastr.success('Transaction updated with success');
+            toastr.success('Transacao atualizada com sucesso');
             this.router.navigate(['/admin/transactions']);
           },
           error: (err) => {
-            toastr.error('failed to updated transaction');
+            toastr.error('Falha ao atualizar transacao');
           },
         });
     } else {
@@ -169,11 +166,11 @@ export class TransactionFormComponent {
         })
         .subscribe({
           next: (result) => {
-            toastr.success('Transaction created with success');
+            toastr.success('Transacao criada com sucesso');
             this.router.navigate(['/admin/transactions']);
           },
           error: (err) => {
-            toastr.error('failed to create transaction');
+            toastr.error('Falha ao criar transacao');
           },
         });
     }

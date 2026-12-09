@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { WalletService } from '../services/wallet.service';
 import { Router } from '@angular/router';
+import * as toastr from 'toastr';
 
 @Component({
   selector: 'app-wallet-form',
@@ -35,11 +36,11 @@ export class WalletFormComponent {
   onSubmit() {
     this.walletService.create(this.form.getRawValue()).subscribe({
       next: (result) => {
-        toastr.success('Wallet created with success');
-        this.router.navigate(['/categories']);
+        toastr.success('Carteira criada com sucesso');
+        this.router.navigate(['/admin/wallets']);
       },
       error: (err) => {
-        toastr.error('faild to create wallet');
+        toastr.error('Falha ao criar carteira');
       },
     })
   }

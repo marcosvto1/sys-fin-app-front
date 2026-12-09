@@ -32,11 +32,11 @@ export class CategoryFormComponent {
   onSubmit() {
     this.categoryService.create(this.form.getRawValue()).subscribe({
       next: (result) => {
-        toastr.success('Category created with success');
-        this.router.navigate(['/categories']);
+        toastr.success('Categoria criada com sucesso');
+        this.router.navigate(['/admin/categories']);
       },
       error: (err) => {
-        toastr.error('faild to create category');
+        toastr.error('Falha ao criar categoria');
       },
     })
   }

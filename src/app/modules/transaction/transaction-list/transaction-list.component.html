@@ -1,10 +1,25 @@
 <app-menu></app-menu>
-<div class="p-6 bg-slate-900">
-  <div class="flex justify-end"></div>
-  <div class="flex justify-between mt-4 gap-2">
-    <div class="flex gap-2">
-      <div>
-        <select class="select w-full max-w-xs" (change)="onChangeMonth($event)">
+<section class="transaction-page p-4 md:p-8">
+  <div class="page-header">
+    <div>
+      <p class="header-eyebrow">Painel financeiro</p>
+      <h1 class="header-title">Transacoes</h1>
+      <p class="header-subtitle">Acompanhe entradas, saidas e pagamentos em um unico lugar.</p>
+    </div>
+    <button
+      class="btn btn-primary px-6"
+      [routerLink]="['new']"
+      routerLinkActive="router-link-active"
+    >
+      Nova transacao
+    </button>
+  </div>
+
+  <div class="filter-panel">
+    <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+      <label class="filter-field">
+        <span>Mes</span>
+        <select class="select select-bordered w-full" (change)="onChangeMonth($event)">
           <option
             *ngFor="let item of months"
             [selected]="item.id === month.id"
@@ -13,18 +28,21 @@
             {{ item.value }}
           </option>
         </select>
-      </div>
-      <div>
-        <select class="select w-full max-w-xs" (change)="onChangeWallet()">
+      </label>
+
+      <label class="filter-field">
+        <span>Ano</span>
+        <select class="select select-bordered w-full" [(ngModel)]="year" (change)="onChangeYear()">
           <option *ngFor="let item of years" [selected]="item === year">
             {{ item }}
           </option>
         </select>
-      </div>
+      </label>
 
-      <div>
+      <label class="filter-field">
+        <span>Carteira</span>
         <select
-          class="select w-full max-w-xs"
+          class="select select-bordered w-full"
           [(ngModel)]="wallet"
           (change)="onChangeWallet()"
         >
@@ -37,11 +55,12 @@
             {{ item.name }}
           </option>
         </select>
-      </div>
+      </label>
 
-      <div>
+      <label class="filter-field">
+        <span>Categoria</span>
         <select
-          class="select w-full max-w-xs"
+          class="select select-bordered w-full"
           [(ngModel)]="category"
           (change)="onChangeCategory()"
         >
@@ -50,153 +69,130 @@
             {{ item.name }}
           </option>
         </select>
-      </div>
-    </div>
-    <button
-      class="btn btn-primary flex"
-      [routerLink]="['new']"
-      routerLinkActive="router-link-active"
-    >
-      Nova Transacao
-    </button>
-  </div>
-
-  <div class="flex mt-8 gap-4 justify-around">
-    <div class="flex gap-4">
-      <div class="stats text-primary-content">
-        <div class="stat">
-          <div class="stat-title">Balance Total Input</div>
-          <div class="stat-value">
-            {{ balanceTotalInput | currency : "BRL" }}
-          </div>
-        </div>
-      </div>
-
-      <div class="stats text-red">
-        <div class="stat">
-          <div class="stat-title">Balance Total Output</div>
-          <div class="stat-value text-red-400">
-            {{ balanceTotalOutput | currency : "BRL" }}
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="divider lg:divider-horizontal"></div>
-
-    <div class="flex gap-4">
-      <div class="stats text-primary-content">
-        <div class="stat">
-          <div class="stat-title">Balance Paid Input</div>
-          <div class="stat-value">
-            {{ balancePaidInput | currency : "BRL" }}
-          </div>
-        </div>
-      </div>
-
-      <div class="stats text-red">
-        <div class="stat">
-          <div class="stat-title">Balance Paid Output</div>
-          <div class="stat-value text-red-400">
-            {{ balancePaidOutput | currency : "BRL" }}
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="divider lg:divider-horizontal"></div>
-
-    <div class="flex gap-4">
-      <div class="stats text-primary-content">
-        <div class="stat">
-          <div class="stat-title">Balance Unpaid Input</div>
-          <div class="stat-value">
-            {{ balanceUnpaidInput | currency : "BRL" }}
-          </div>
-        </div>
-      </div>
-
-      <div class="stats text-red">
-        <div class="stat">
-          <div class="stat-title">Balance Unpaid Output</div>
-          <div class="stat-value text-red-400">
-            {{ balanceUnpaidOutput | currency : "BRL" }}
-          </div>
-        </div>
-      </div>
+      </label>
     </div>
   </div>
 
-  <div *ngIf="showCalcChecked">
-    <div class="divider lg:divider-horizontal"></div>
-    <div class="flex" >
-      <div class="stat">
-        <div class="stat-title">Sum Checked</div>
-        <div class="stat-value text-red-400">
-          {{ calc | currency : "BRL" }}
-        </div>
-      </div>
+  <div class="stats-grid mt-6">
+    <div class="metric-card metric-card--positive">
+      <p>Entradas totais</p>
+      <strong>{{ balanceTotalInput | currency : "BRL" }}</strong>
+    </div>
+    <div class="metric-card metric-card--negative">
+      <p>Saidas totais</p>
+      <strong>{{ balanceTotalOutput | currency : "BRL" }}</strong>
+    </div>
+    <div class="metric-card metric-card--positive">
+      <p>Entradas pagas</p>
+      <strong>{{ balancePaidInput | currency : "BRL" }}</strong>
+    </div>
+    <div class="metric-card metric-card--negative">
+      <p>Saidas pagas</p>
+      <strong>{{ balancePaidOutput | currency : "BRL" }}</strong>
+    </div>
+    <div class="metric-card metric-card--positive">
+      <p>Entradas pendentes</p>
+      <strong>{{ balanceUnpaidInput | currency : "BRL" }}</strong>
+    </div>
+    <div class="metric-card metric-card--negative">
+      <p>Saidas pendentes</p>
+      <strong>{{ balanceUnpaidOutput | currency : "BRL" }}</strong>
     </div>
   </div>
 
+  <div *ngIf="showCalcChecked" class="checked-total mt-4">
+    <span>Soma dos itens selecionados</span>
+    <strong>{{ calc | currency : "BRL" }}</strong>
+  </div>
 
-  <div class="divider lg:divider-horizontal"></div>
-
-  <div class="overflow-x-auto mt-6">
+  <div class="table-card mt-6 overflow-x-auto">
     <table class="table table-zebra w-full">
       <thead>
         <tr>
-          <th>#</th>
-          <th>ID</th>
-          <th>Description</th>
-          <th>Amount</th>
-          <th>Paid</th>
-          <th>Category</th>
-          <th>Wallet</th>
-          <th>Data</th>
-          <th></th>
+          <th scope="col">#</th>
+          <th scope="col">ID</th>
+          <th scope="col">Descricao</th>
+          <th scope="col">Tipo</th>
+          <th scope="col">Status</th>
+          <th scope="col">Valor</th>
+          <th scope="col">Categoria</th>
+          <th scope="col">Carteira</th>
+          <th scope="col">Data</th>
+          <th scope="col">Acoes</th>
         </tr>
       </thead>
       <tbody>
         <tr *ngFor="let item of transactions; let i=index;">
           <td>
-            <input type="checkbox" value="{{ item.id }}" (change)="handleCheckbox($event, item)" [(ngModel)]="transactions[i].checked"/>
+            <input
+              type="checkbox"
+              value="{{ item.id }}"
+              (change)="handleCheckbox($event, item)"
+              [(ngModel)]="transactions[i].checked"
+              [attr.aria-label]="'Selecionar transacao ' + item.description"
+            />
           </td>
           <th>{{ item.id }}</th>
           <td>{{ item.description }}</td>
           <td>
+            <span
+              class="type-chip"
+              [ngClass]="item.transaction_type === 'input' ? 'type-chip--input' : 'type-chip--output'"
+            >
+              {{ item.transaction_type === 'input' ? 'Entrada' : 'Saida' }}
+            </span>
+          </td>
+          <td>
             <div [ngSwitch]="item.paid">
-              <div *ngSwitchCase="true" class="badge badge-primary">Pago</div>
+              <div *ngSwitchCase="true" class="badge badge-success">Pago</div>
               <div *ngSwitchDefault class="badge badge-warning">
-                Aguardando Pagamento
+                Pendente
               </div>
             </div>
           </td>
-          <td>{{ item.amount | currency : "BRL" }}</td>
+          <td
+            class="amount"
+            [ngClass]="item.transaction_type === 'input' ? 'amount--input' : 'amount--output'"
+          >
+            {{ item.transaction_type === 'input' ? '+' : '-' }}{{ item.amount | currency : "BRL" }}
+          </td>
           <td>{{ item.category_name }}</td>
           <th>{{ item.wallet_name }}</th>
-          <td>{{ item.transaction_at }}</td>
+          <td>{{ item.transaction_at | date : 'dd/MM/yyyy' }}</td>
           <td class="flex gap-3">
             <button
               [swal]="{
-                title: 'Do you really want to remove this register?',
+                title: 'Voce realmente deseja remover este registro?',
                 showCancelButton: true
               }"
-              class="btn btn-circle btn-error"
+              class="btn btn-circle btn-error btn-sm"
               (confirm)="handleDeleteTransaction($event, item.id)"
+              aria-label="Remover"
+              title="Remover"
             >
-              X
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 6h18" />
+                <path d="M8 6V4h8v2" />
+                <path d="M19 6l-1 14H6L5 6" />
+                <path d="M10 11v6" />
+                <path d="M14 11v6" />
+              </svg>
             </button>
 
             <button
-              class="btn btn-circle btn-accent"
+              class="btn btn-circle btn-accent btn-sm"
               [routerLink]="[item.id, 'edit']"
+              aria-label="Editar"
+              title="Editar"
             >
-              Edit
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z" />
+              </svg>
             </button>
           </td>
         </tr>
       </tbody>
     </table>
   </div>
-</div>
+</section>

@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { CategoryService } from '../services/category.service';
 import { ICategory } from '../category.interface';
+import * as toastr from 'toastr';
 
 @Component({
   selector: 'app-category-list',
@@ -22,7 +23,7 @@ export class CategoryListComponent {
         this.categories = data;
       },
       error: (err) => {
-        toastr.error('Failed to find categories');
+        toastr.error('Falha ao carregar categorias');
       },
     });
   }

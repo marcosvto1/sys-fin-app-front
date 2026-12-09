@@ -1,0 +1,40 @@
+.top-nav {
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	background: var(--app-surface);
+	border-bottom: 1px solid var(--app-border);
+	backdrop-filter: blur(8px);
+}
+
+.brand {
+	font-size: 1.15rem;
+	letter-spacing: 0.04em;
+	font-weight: 700;
+	color: var(--app-text);
+	padding: 0.5rem 0.75rem;
+	border-radius: 0.75rem;
+	transition: background-color 0.2s ease;
+}
+
+.brand:hover {
+	background-color: rgba(148, 163, 184, 0.18);
+}
+
+.menu a {
+	border-radius: 0.65rem;
+}
+
+.theme-btn {
+	border: 1px solid var(--app-border);
+	border-radius: 0.65rem;
+	padding: 0.5rem 0.8rem;
+	color: var(--app-text);
+	background: transparent;
+	font-size: 0.85rem;
+	transition: background-color 0.2s ease;
+}
+
+.theme-btn:hover {
+	background-color: rgba(148, 163, 184, 0.15);
+}

@@ -1,24 +1,28 @@
 <app-menu></app-menu>
-<div class="p-6 bg-slate-900 max-h-full">
-  <div class="flex justify-between align-middle">
-    <h1 class="text-2xl font-bold mt-2">Wallets</h1>
+<section class="crud-page p-4 md:p-8">
+  <div class="page-header">
+    <div>
+      <p class="header-eyebrow">Cadastro</p>
+      <h1 class="header-title">Carteiras</h1>
+      <p class="header-subtitle">Gerencie saldos iniciais e acompanhe origem das transacoes.</p>
+    </div>
     <button
-    class="btn btn-primary flex"
-    [routerLink]="['new']"
-    routerLinkActive="router-link-active"
-  >
-    New Wallet
-  </button>
+      class="btn btn-primary flex"
+      [routerLink]="['new']"
+      routerLinkActive="router-link-active"
+    >
+      Nova carteira
+    </button>
   </div>
 
-  <div class="overflow-x-auto mt-6">
+  <div class="table-card overflow-x-auto mt-6">
     <table class="table table-zebra w-full">
       <thead>
         <tr>
-          <th></th>
-          <th>Name</th>
-          <th>Amount</th>
-          <th></th>
+          <th>ID</th>
+          <th>Nome</th>
+          <th>Saldo</th>
+          <th>Acoes</th>
         </tr>
       </thead>
       <tbody>
@@ -27,13 +31,25 @@
           <td>{{item.name}}</td>
           <td>{{item.amount | currency: 'BRL'}}</td>
           <td class="flex gap-2">
-            <button class="btn btn-error btn-circle">X</button>
+            <button class="btn btn-error btn-circle btn-sm" aria-label="Remover" title="Remover">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 6h18" />
+                <path d="M8 6V4h8v2" />
+                <path d="M19 6l-1 14H6L5 6" />
+                <path d="M10 11v6" />
+                <path d="M14 11v6" />
+              </svg>
+            </button>
             <button class="btn btn-accent btn-circle" [routerLink]="[item.id, 'edit']"
-            routerLinkActive="router-link-active">Edit</button>
+            routerLinkActive="router-link-active" aria-label="Editar" title="Editar">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z" />
+              </svg>
+            </button>
           </td>
         </tr>
       </tbody>
     </table>
   </div>
-
-</div>
+</section>

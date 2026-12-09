@@ -24,7 +24,7 @@ export class WalletListComponent {
         this.wallets = data;
       },
       error: (err) => {
-        toastr.error('Failed to find wallets');
+        toastr.error('Falha ao carregar carteiras');
       },
     });
   }

@@ -47,11 +47,11 @@ export class LoginFormComponent implements OnInit {
     console.log(this.form.getRawValue());
     this.loginService.login(this.form.getRawValue()).subscribe({
       next: (v) => {
-        toastr.success('login successfuly')
+        toastr.success('Login realizado com sucesso')
         this.router.navigateByUrl("/admin/transactions")
       },
       error: (err) => {
-        toastr.error('Server not respond, try againg!!')
+        toastr.error('Servidor indisponivel. Tente novamente.')
         console.error(err);
       },
       complete: () => {},

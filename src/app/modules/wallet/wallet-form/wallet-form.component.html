@@ -1,45 +1,56 @@
 <app-menu></app-menu>
-<div class="p-8 flex justify-center">
-  <div class="card w-auto bg-base-300 shadow-xl">
-    <div class="card-body">
-      <h2 class="card-title">Register Wallet!</h2>
-      <form [formGroup]="form" (submit)="onSubmit()">
-        <div class="form-control w-full max-w-xs">
+<section class="crud-page p-4 md:p-8">
+  <div class="form-shell">
+    <div class="form-card">
+      <h2 class="card-title">Nova carteira</h2>
+      <p class="form-subtitle">Cadastre uma carteira para distribuir melhor suas movimentacoes.</p>
+      <form [formGroup]="form" (submit)="onSubmit()" class="mt-4">
+        <div class="form-control w-full">
           <label class="label">
-            <span class="label-text">Name</span>
+            <span class="label-text">Nome</span>
           </label>
           <input
             type="text"
             placeholder=""
             formControlName="name"
-            class="input input-bordered w-full max-w-xs"
+            class="input input-bordered w-full"
           />
           <div class="text-red-400 mt-1" *ngIf="showFieldError('name')">
             <div *ngIf="form.get('name')?.errors?.['required']">
-              Name is required
+              Nome e obrigatorio
             </div>
           </div>
         </div>
 
-        <div class="form-control w-full max-w-xs">
+        <div class="form-control w-full">
           <label class="label">
-            <span class="label-text">Amount</span>
+            <span class="label-text">Saldo inicial</span>
           </label>
           <input
             type="text"
             placeholder=""
             formControlName="amount"
             currencyMask
-            class="input input-bordered w-full max-w-xs"
+            class="input input-bordered w-full"
           />
           <div class="text-red-400 mt-1" *ngIf="showFieldError('amount')">
             <div *ngIf="form.get('amount')?.errors?.['required']">
-              Amount is required
+              Saldo inicial e obrigatorio
             </div>
           </div>
         </div>
-      </form>
 
+        <div class="mt-6">
+          <button class="btn btn-primary w-full gap-2" [disabled]="form.invalid" aria-label="Salvar carteira">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z" />
+              <path d="M17 21v-8H7v8" />
+              <path d="M7 3v5h8" />
+            </svg>
+            Salvar carteira
+          </button>
+        </div>
+      </form>
     </div>
   </div>
-</div>
+</section>
