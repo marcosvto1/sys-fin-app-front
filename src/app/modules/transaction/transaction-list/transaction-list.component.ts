@@ -100,6 +100,15 @@ export class TransactionListComponent implements OnInit {
     this.findTransactions();
   }
 
+  private isInputType(type: string) {
+    const normalized = (type || '').trim().toLowerCase();
+    return normalized === 'input' || normalized === 'entrada';
+  }
+
+  isInputTransaction(item: ITransaction) {
+    return this.isInputType(item.transaction_type as string);
+  }
+
   setMonth(m: string) {
     const mFounded = this.months.find((i) => i.id === m);
     if (mFounded) {
@@ -165,7 +174,7 @@ export class TransactionListComponent implements OnInit {
 
     const stats = this.transactions.reduce(
       (acc, item) => {
-        if (item.transaction_type == 'input') {
+        if (this.isInputTransaction(item)) {
           acc['blcTotalInput'] += item.amount;
           if (item.paid) {
             acc.blcPaidInput += item.amount;

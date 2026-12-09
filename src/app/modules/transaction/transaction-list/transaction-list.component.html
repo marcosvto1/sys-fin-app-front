@@ -137,9 +137,9 @@
           <td>
             <span
               class="type-chip"
-              [ngClass]="item.transaction_type === 'input' ? 'type-chip--input' : 'type-chip--output'"
+              [ngClass]="isInputTransaction(item) ? 'type-chip--input' : 'type-chip--output'"
             >
-              {{ item.transaction_type === 'input' ? 'Entrada' : 'Saida' }}
+              {{ isInputTransaction(item) ? 'Entrada' : 'Saida' }}
             </span>
           </td>
           <td>
@@ -152,9 +152,9 @@
           </td>
           <td
             class="amount"
-            [ngClass]="item.transaction_type === 'input' ? 'amount--input' : 'amount--output'"
+            [ngClass]="isInputTransaction(item) ? 'amount--input' : 'amount--output'"
           >
-            {{ item.transaction_type === 'input' ? '+' : '-' }}{{ item.amount | currency : "BRL" }}
+            {{ isInputTransaction(item) ? '+' : '-' }}{{ item.amount | currency : "BRL" }}
           </td>
           <td>{{ item.category_name }}</td>
           <th>{{ item.wallet_name }}</th>

@@ -1,6 +1,6 @@
 export interface ITransaction {
   id: string;
-  transaction_type: 'output' | 'input';
+  transaction_type: 'output' | 'input' | 'entrada' | 'despesa';
   description: string;
   category_name: string;
   category_id: number;
