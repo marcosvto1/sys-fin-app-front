@@ -74,35 +74,48 @@
   </div>
 
   <div class="stats-grid mt-6">
+    <div
+      class="metric-card"
+      style="grid-column: 1 / -1;"
+      [ngClass]="totalResult >= 0 ? 'metric-card--positive' : 'metric-card--negative'"
+    >
+      <p>Resultado do periodo</p>
+      <strong>{{ totalResult | currency : "BRL" : "symbol" : "1.2-2" : "pt-BR" }}</strong>
+      <div class="mt-2 text-sm text-slate-400 flex flex-wrap gap-4">
+        <span>Pago: {{ paidResult | currency : "BRL" : "symbol" : "1.2-2" : "pt-BR" }}</span>
+        <span>Pendente: {{ unpaidResult | currency : "BRL" : "symbol" : "1.2-2" : "pt-BR" }}</span>
+      </div>
+    </div>
+
     <div class="metric-card metric-card--positive">
       <p>Entradas totais</p>
-      <strong>{{ balanceTotalInput | currency : "BRL" }}</strong>
+      <strong>{{ balanceTotalInput | currency : "BRL" : "symbol" : "1.2-2" : "pt-BR" }}</strong>
     </div>
     <div class="metric-card metric-card--negative">
       <p>Saidas totais</p>
-      <strong>{{ balanceTotalOutput | currency : "BRL" }}</strong>
+      <strong>{{ balanceTotalOutput | currency : "BRL" : "symbol" : "1.2-2" : "pt-BR" }}</strong>
     </div>
     <div class="metric-card metric-card--positive">
       <p>Entradas pagas</p>
-      <strong>{{ balancePaidInput | currency : "BRL" }}</strong>
+      <strong>{{ balancePaidInput | currency : "BRL" : "symbol" : "1.2-2" : "pt-BR" }}</strong>
     </div>
     <div class="metric-card metric-card--negative">
       <p>Saidas pagas</p>
-      <strong>{{ balancePaidOutput | currency : "BRL" }}</strong>
+      <strong>{{ balancePaidOutput | currency : "BRL" : "symbol" : "1.2-2" : "pt-BR" }}</strong>
     </div>
     <div class="metric-card metric-card--positive">
       <p>Entradas pendentes</p>
-      <strong>{{ balanceUnpaidInput | currency : "BRL" }}</strong>
+      <strong>{{ balanceUnpaidInput | currency : "BRL" : "symbol" : "1.2-2" : "pt-BR" }}</strong>
     </div>
     <div class="metric-card metric-card--negative">
       <p>Saidas pendentes</p>
-      <strong>{{ balanceUnpaidOutput | currency : "BRL" }}</strong>
+      <strong>{{ balanceUnpaidOutput | currency : "BRL" : "symbol" : "1.2-2" : "pt-BR" }}</strong>
     </div>
   </div>
 
   <div *ngIf="showCalcChecked" class="checked-total mt-4">
     <span>Soma dos itens selecionados</span>
-    <strong>{{ calc | currency : "BRL" }}</strong>
+    <strong>{{ calc | currency : "BRL" : "symbol" : "1.2-2" : "pt-BR" }}</strong>
   </div>
 
   <div class="table-card mt-6 overflow-x-auto">
@@ -154,7 +167,7 @@
             class="amount"
             [ngClass]="isInputTransaction(item) ? 'amount--input' : 'amount--output'"
           >
-            {{ isInputTransaction(item) ? '+' : '-' }}{{ item.amount | currency : "BRL" }}
+            {{ isInputTransaction(item) ? '+' : '-' }}{{ item.amount | currency : "BRL" : "symbol" : "1.2-2" : "pt-BR" }}
           </td>
           <td>{{ item.category_name }}</td>
           <th>{{ item.wallet_name }}</th>

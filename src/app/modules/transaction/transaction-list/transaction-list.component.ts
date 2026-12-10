@@ -56,6 +56,18 @@ export class TransactionListComponent implements OnInit {
   showCalcChecked = false;
   calc = 0;
 
+  get totalResult() {
+    return this.balanceTotalInput - this.balanceTotalOutput;
+  }
+
+  get paidResult() {
+    return this.balancePaidInput - this.balancePaidOutput;
+  }
+
+  get unpaidResult() {
+    return this.balanceUnpaidInput - this.balanceUnpaidOutput;
+  }
+
   constructor(
     private readonly transactionService: TransactionService,
     private readonly walletsServices: WalletService,
@@ -76,7 +88,7 @@ export class TransactionListComponent implements OnInit {
       this.showCalcChecked = true;
       this.calc = this.transactions
         .filter((t) => t.checked === true)
-        .reduce((acc, i) => i.amount + acc, 0);
+        .reduce((acc, i) => this.getSignedAmount(i) + acc, 0);
     } else {
       this.showCalcChecked = false;
     }
@@ -107,6 +119,10 @@ export class TransactionListComponent implements OnInit {
 
   isInputTransaction(item: ITransaction) {
     return this.isInputType(item.transaction_type as string);
+  }
+
+  getSignedAmount(item: ITransaction) {
+    return this.isInputTransaction(item) ? item.amount : -item.amount;
   }
 
   setMonth(m: string) {
